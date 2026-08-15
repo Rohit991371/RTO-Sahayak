@@ -1,0 +1,57 @@
+# Versions verified against this build on Python 3.12/3.14.
+#
+# Two pins matter especially:
+#   mcp>=2.0       — the 2.x API is `MCPServer` + `@server.tool()` with schemas
+#                    derived from type annotations. The 1.x `Server` +
+#                    `@server.list_tools()` API does not exist in 2.x and
+#                    mcp_server/server.py will not import against it.
+#   pgvector>=0.4  — needed for the halfvec type. sarvam-1 emits 2048 dims and
+#                    pgvector's HNSW index rejects `vector` above 2000, so the
+#                    index is built on a halfvec cast.
+
+# ---- core app ----
+fastapi==0.141.1
+uvicorn[standard]==0.52.1
+pydantic==2.13.4
+pydantic-settings==2.15.0
+python-multipart==0.0.32
+
+# ---- database: PostgreSQL + pgvector ----
+SQLAlchemy==2.0.51
+psycopg2-binary==2.9.10
+pgvector==0.4.1
+
+# ---- Sarvam APIs (chat / Saaras STT / Bulbul TTS / Vision) ----
+# httpx only: Sarvam's chat endpoint is OpenAI-compatible, so a plain POST is
+# clearer than pulling in an SDK, and the request shape stays inspectable.
+httpx==0.28.1
+
+# ---- embeddings: sarvam-1 run locally ----
+# Sarvam has no embeddings endpoint, so vectors come from mean-pooling
+# sarvam-1's hidden states. CPU wheels are enough for a ~250-chunk corpus; for
+# GPU, install the CUDA build of torch from pytorch.org instead.
+# transformers is capped below 5.0: 5.x is a major-version jump (released
+# 2026) and AutoModel/AutoTokenizer usage here has not been tested against
+# its breaking changes. Bump deliberately, not by accident.
+torch>=2.4,<2.14
+transformers>=4.44,<5
+# safetensors + sentencepiece are pulled in by transformers, pinned here so a
+# Docker build is reproducible.
+safetensors>=0.4
+sentencepiece>=0.2
+
+# ---- Vision: PDF splitting under the 10-page cap ----
+pypdf==6.4.0
+
+# ---- MCP tool layer ----
+mcp==2.0.0
+
+# ---- guardrails ----
+slowapi==0.1.10
+
+# ---- UI ----
+streamlit==1.60.0
+audio-recorder-streamlit==0.0.10
+
+# ---- dev / eval ----
+pytest==9.1.1

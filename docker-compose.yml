@@ -1,0 +1,122 @@
+# --------------------------------------------------------------------------
+# RTO Sahayak — full stack: pgvector + init job + API + UI
+#
+#   docker compose up --build
+#
+# Service order is enforced by health/completion conditions, not sleeps:
+#   db (healthy) -> init (migrate + ingest, runs to completion) -> api -> ui
+# --------------------------------------------------------------------------
+
+services:
+  db:
+    # pgvector's own image, not postgres + a manual extension build: the
+    # extension is already compiled against this server version.
+    #
+    # pg17 with pgvector >= 0.7 is required for the `halfvec` type. sarvam-1
+    # emits 2048-dim vectors and pgvector's HNSW index rejects `vector` above
+    # 2000 dims, so the index is built on a halfvec cast. An older pgvector
+    # image fails at migration time with "type halfvec does not exist".
+    image: pgvector/pgvector:pg17
+    container_name: rto_db
+    environment:
+      POSTGRES_USER: rto
+      POSTGRES_PASSWORD: rto_pw
+      POSTGRES_DB: rto_sahayak
+      POSTGRES_INITDB_ARGS: "--data-checksums"
+    ports:
+      # 5433 on the host so it cannot collide with a local Postgres on 5432.
+      # Connect from the host with:
+      #   psql -h localhost -p 5433 -U rto -d rto_sahayak
+      - "5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      # pg_isready, not a TCP probe: Postgres accepts connections briefly
+      # during initdb, well before it can serve queries.
+      test: ["CMD-SHELL", "pg_isready -U rto -d rto_sahayak"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 10s
+    restart: unless-stopped
+
+  # One-shot job: apply migrations, then ingest + embed. Separated from the API
+  # so the first sarvam-1 download and embed pass does not hold the API's
+  # healthcheck open, and so re-running ingest never means restarting the API.
+  init:
+    build: .
+    container_name: rto_init
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql+psycopg2://rto:rto_pw@db:5432/rto_sahayak
+      SARVAM_API_KEY: ${SARVAM_API_KEY:-}
+      APP_ENV: docker
+      # hash keeps the first `compose up` fast and offline. Switch to sarvam1
+      # for real multilingual vectors — it downloads ~5GB on first run:
+      #   EMBEDDING_PROVIDER=sarvam1 docker compose up --build
+      EMBEDDING_PROVIDER: ${EMBEDDING_PROVIDER:-hash}
+    volumes:
+      # Persist the sarvam-1 weights so a rebuild does not re-download 5GB.
+      - hfcache:/app/.cache/huggingface
+      - visioncache:/app/data/vision_cache
+    command: >
+      sh -c "python -m db.init_db && python -m app.ingest"
+    restart: "no"
+
+  api:
+    build: .
+    container_name: rto_api
+    depends_on:
+      init:
+        condition: service_completed_successfully
+    environment:
+      DATABASE_URL: postgresql+psycopg2://rto:rto_pw@db:5432/rto_sahayak
+      SARVAM_API_KEY: ${SARVAM_API_KEY:-}
+      APP_ENV: docker
+      LOG_LEVEL: INFO
+      PROMPT_VERSION: ${PROMPT_VERSION:-v2}
+      EMBEDDING_PROVIDER: ${EMBEDDING_PROVIDER:-hash}
+    ports:
+      - "8000:8000"
+    volumes:
+      - hfcache:/app/.cache/huggingface
+      - visioncache:/app/data/vision_cache
+    # 2 workers, not more: each loads its own copy of sarvam-1 when
+    # EMBEDDING_PROVIDER=sarvam1, and that is ~2GB of RAM each.
+    command: >
+      uvicorn app.api:app --host 0.0.0.0 --port 8000 --workers 2
+    restart: unless-stopped
+
+  ui:
+    build: .
+    container_name: rto_ui
+    depends_on:
+      api:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql+psycopg2://rto:rto_pw@db:5432/rto_sahayak
+      SARVAM_API_KEY: ${SARVAM_API_KEY:-}
+      # Container-internal hostname; the browser never uses it directly because
+      # Streamlit makes these calls server-side.
+      API_BASE_URL: http://api:8000
+      APP_ENV: docker
+      EMBEDDING_PROVIDER: ${EMBEDDING_PROVIDER:-hash}
+    ports:
+      - "8501:8501"
+    volumes:
+      - hfcache:/app/.cache/huggingface
+      - visioncache:/app/data/vision_cache
+    command: >
+      streamlit run ui/streamlit_app.py
+      --server.port=8501
+      --server.address=0.0.0.0
+      --server.headless=true
+      --browser.gatherUsageStats=false
+    restart: unless-stopped
+
+volumes:
+  pgdata:
+  hfcache:
+  visioncache:

@@ -1,0 +1,399 @@
+{
+  "dataset_meta": {
+    "domain": "transport_rto_services",
+    "state": "Odisha",
+    "version": "2.1",
+    "source": "odishatransport.gov.in (service/procedure pages) and parivahan.gov.in (Sarathi/Vahan transactional portals)",
+    "source_type_options": ["public_portal"],
+    "supported_languages": ["en", "hi", "or"],
+    "note": "Content drawn from live procedure pages on odishatransport.gov.in and cross-verified with Parivahan portal workflows. State portal redirects online transactional flows to Parivahan/Sarathi/Vahan by design. No sensitive personal data, actual license numbers, or vehicle registration numbers are included."
+  },
+  "services": [
+    {
+      "service_id": "LL_NEW",
+      "service_name": "New Learner's License (LL)",
+      "state": "Odisha",
+      "applicant_type": "individual",
+      "vehicle_type": "two_wheeler_or_four_wheeler",
+      "source_type": "public_portal",
+      "source_url": "https://odishatransport.gov.in/content/New-Learner-License/1",
+      "source_date": "2026-08-08",
+      "content": {
+        "description": "A learner's license is a provisional license required before applying for a permanent driving license. It authorizes practice driving under supervision and is issued through Odisha's 35 RTOs via the national Sarathi Parivahan portal.",
+        "eligibility": "Minimum age 16 years for non-geared vehicles up to 50cc; minimum age 18 years for all other vehicle categories.",
+        "documents_required": [
+          "Proof of age (Birth Certificate, 10th Marksheet, PAN Card, or Passport)",
+          "Proof of address (Aadhaar Card, Voter ID, or Utility Bill)",
+          "Passport-size photograph",
+          "Form 1 (Self-declaration) and Form 2 (Application) auto-generated online"
+        ],
+        "process_steps": [
+          "Go to sarathi.parivahan.gov.in and select State: Odisha",
+          "Click 'Apply for Learner License' and click Continue",
+          "Fill applicant details and submit application",
+          "Upload required age and address proof documents",
+          "Pay the prescribed fee online",
+          "Book a test slot for biometrics and test",
+          "Visit the chosen RTO on the booked date for document scrutiny and biometrics",
+          "Take the LL computer-based test at the RTO",
+          "If passed: Download provisional LL from the Sarathi portal",
+          "If failed: Pay retest fee on the portal and book a new test slot"
+        ],
+        "validity": "6 months from date of issue",
+        "appointment_notes": "Scrutiny, biometrics, and the online test take place at the RTO on the booked slot date. Arrive 15 minutes early.",
+        "faqs": [
+          {
+            "q": "I am 17 years old. Can I apply for a scooter learner license?",
+            "a": "Yes. A 17-year-old is eligible for a non-geared motorcycle/scooter up to 50cc (minimum age 16). For all other vehicle classes, the minimum age is 18."
+          },
+          {
+            "q": "What happens if I fail the online LL test at the RTO?",
+            "a": "You can pay a retest fee on the Sarathi portal and book a fresh slot for a re-examination."
+          },
+          {
+            "q": "How long is the learner license valid?",
+            "a": "It is valid for 6 months. You must apply for a permanent driving license after 30 days and before the 6-month period expires."
+          }
+        ],
+        "grievance_pointers": "Escalate delays or portal errors via e-Abhijoga or the Odisha Transport Commissioner helpline."
+      }
+    },
+    {
+      "service_id": "DL_NEW",
+      "service_name": "New Permanent Driving License (DL)",
+      "state": "Odisha",
+      "applicant_type": "individual",
+      "vehicle_type": "two_wheeler_or_four_wheeler",
+      "source_type": "public_portal",
+      "source_url": "https://odishatransport.gov.in/content/New-Driving-License/1",
+      "source_date": "2026-08-08",
+      "content": {
+        "description": "A permanent driving license authorizes independent driving on public roads. It can only be applied for after holding a active learner's license for a minimum 30-day waiting period.",
+        "eligibility": "Must hold a valid learner's license for at least 30 days; minimum age 18 for non-commercial vehicles, 20+ with Form 1A medical certificate for commercial/transport vehicles.",
+        "documents_required": [
+          "Valid Learner's License number (held for at least 30 days)",
+          "Form 4 (Application for Permanent DL)",
+          "Form 1A (Medical Certificate) — required if applicant is over 40 years old or applying for transport category",
+          "3-4 recent passport-size photographs",
+          "Driving school certificate (optional/if trained at recognized driving school)"
+        ],
+        "process_steps": [
+          "Go to sarathi.parivahan.gov.in and select State: Odisha",
+          "Click 'Apply for Driving License'",
+          "Enter Learner's License number and Date of Birth to auto-fetch applicant data",
+          "Fill Form 4 details and upload documents",
+          "Select driving test slot date",
+          "Pay the application and test fees online",
+          "Visit the RTO testing track on the scheduled slot date along with the vehicle class specified",
+          "Take the practical driving skill test under Motor Vehicle Inspector (MVI) supervision",
+          "Upon passing, the Smart Card DL is dispatched or issued electronically"
+        ],
+        "validity": "20 years from issue or until the holder reaches age 50, whichever occurs first.",
+        "appointment_notes": "Applicant must bring their own registered vehicle matching the category applied for along with valid RC, Insurance, and PUC certificates.",
+        "faqs": [
+          {
+            "q": "I obtained my LL 20 days ago. Can I book my DL test now?",
+            "a": "No. The law requires a mandatory waiting period of 30 days from the date of LL issuance before applying for a permanent DL."
+          },
+          {
+            "q": "Is a medical certificate mandatory for everyone applying for DL?",
+            "a": "Form 1A medical certificate is mandatory if you are above 40 years of age or if applying for a transport/commercial vehicle license."
+          }
+        ],
+        "grievance_pointers": "Track application status via Sarathi portal 'Check Status' tool or submit grievances via e-Abhijoga."
+      }
+    },
+    {
+      "service_id": "DL_RENEWAL",
+      "service_name": "Driving License Renewal",
+      "state": "Odisha",
+      "applicant_type": "individual",
+      "vehicle_type": "two_wheeler_or_four_wheeler",
+      "source_type": "public_portal",
+      "source_url": "https://odishatransport.gov.in/content/Renewal-of-DL/1",
+      "source_date": "2026-08-08",
+      "content": {
+        "description": "Renews an expiring or expired driving license to maintain legal authorization to drive on public roads.",
+        "eligibility": "Existing DL holder whose license is within 1 year before expiry or expired within allowable grace period.",
+        "documents_required": [
+          "Original Driving License",
+          "Form 9 (Application for Renewal of DL)",
+          "Form 1A Medical Certificate (mandatory for applicants above 40 years or transport category DL)",
+          "Proof of address and age (if details need updating)",
+          "Passport-size photographs"
+        ],
+        "process_steps": [
+          "Visit sarathi.parivahan.gov.in, select State: Odisha",
+          "Click 'Services on DL (Renewal/Duplicate/Acknowledge)'",
+          "Enter DL number and Date of Birth, then click 'Get DL Details'",
+          "Select your RTO and proceed to select 'Renewal of DL'",
+          "Fill Form 9 details and self-declaration Form 1",
+          "Upload Form 1A Medical Certificate if applicant is >40 years",
+          "Pay renewal fee online",
+          "Book slot for document verification or biometric capture (if required by RTO)",
+          "Visit RTO on booked slot date to submit original DL and receive renewal acknowledgement"
+        ],
+        "validity": "Non-transport: 10 years or up to age 60; Transport: 5 years.",
+        "appointment_notes": "Original driving license must be surrendered at the RTO counter during physical verification.",
+        "faqs": [
+          {
+            "q": "What if my driving license expired more than 1 year ago?",
+            "a": "If renewed after 1 year of expiry, a driving re-test under MVI supervision may be mandated before renewal approval."
+          },
+          {
+            "q": "Is medical certificate Form 1A required for DL renewal?",
+            "a": "Form 1A is mandatory if you are over 40 years of age or holding a commercial/transport license."
+          }
+        ],
+        "grievance_pointers": "Escalate non-receipt of renewed DL card via e-Abhijoga portal."
+      }
+    },
+    {
+      "service_id": "DL_CHANGE_OF_ADDRESS",
+      "service_name": "Change of Address in Driving License",
+      "state": "Odisha",
+      "applicant_type": "individual",
+      "vehicle_type": "two_wheeler_or_four_wheeler",
+      "source_type": "public_portal",
+      "source_url": "https://odishatransport.gov.in/content/Change-of-Address-in-DL/1",
+      "source_date": "2026-08-08",
+      "content": {
+        "description": "Updates the registered residence address on an existing Driving License record.",
+        "eligibility": "Any valid DL holder who has changed their residential address within Odisha or moved to Odisha from another state.",
+        "documents_required": [
+          "Original Driving License",
+          "Valid Proof of New Address (Aadhaar, Passport, Utility Bill, or Voter ID)",
+          "Application Form generated on Sarathi",
+          "Passport-size photograph"
+        ],
+        "process_steps": [
+          "Visit sarathi.parivahan.gov.in, select State: Odisha",
+          "Click 'Services on DL' -> 'Apply for Change of Address'",
+          "Enter DL number and Date of Birth, click 'Get DL Details'",
+          "Select the target RTO corresponding to your new address",
+          "Select 'Change of Address' (Present / Permanent / Both)",
+          "Enter updated address details and submit",
+          "Upload self-attested proof of new address",
+          "Pay the required fee online",
+          "Book slot and visit RTO counter with original documents for verification"
+        ],
+        "validity": "Retains original DL validity expiration date.",
+        "appointment_notes": "Carry original address proof and original DL card to RTO on the appointment day.",
+        "faqs": [
+          {
+            "q": "Does updating DL address automatically update my vehicle RC address?",
+            "a": "No. DL address change and Vehicle RC address change are independent procedures managed under separate sections on Parivahan."
+          }
+        ],
+        "grievance_pointers": "Submit queries via Odisha Transport helpline or e-Abhijoga grievance portal."
+      }
+    },
+    {
+      "service_id": "VEHICLE_TRANSFER_OWNERSHIP",
+      "service_name": "Transfer of Ownership (Sale, Auction, Succession)",
+      "state": "Odisha",
+      "applicant_type": "individual",
+      "vehicle_type": "any",
+      "source_type": "public_portal",
+      "source_url": "https://odishatransport.gov.in/content/Transfer-of-Ownership/1",
+      "source_date": "2026-08-08",
+      "content": {
+        "description": "Transfers registered ownership of a vehicle from transferor (seller) to transferee (buyer) following normal sale, auction, or legal succession.",
+        "eligibility": "Any registered vehicle changing ownership due to sale, inheritance, or auction.",
+        "documents_required": [
+          "Form 29 (Notice of Transfer) and Form 30 (Application for Transfer) signed by buyer & seller",
+          "Form 31 (for succession/inheritance cases upon death of owner)",
+          "Original Registration Certificate (RC)",
+          "Valid Vehicle Insurance Certificate",
+          "Valid Pollution Under Control (PUC) Certificate",
+          "Address & ID proof of buyer",
+          "No Objection Certificate (NOC) from financier if vehicle is under active loan/hypothecation"
+        ],
+        "process_steps": [
+          "Go to parivahan.gov.in -> Online Services -> Vehicle Related Services -> Select State: Odisha",
+          "Enter vehicle registration number, click Proceed, and select 'Transfer of Ownership'",
+          "Enter buyer (transferee) details and validate mobile OTP",
+          "Pay transfer fee online and download payment receipt & pre-filled Form 29/30",
+          "Visit registering RTO with original RC, signed Form 29/30, and buyer/seller ID proofs for verification",
+          "RTO inspects and verifies signature & documentation",
+          "Upon approval, updated smart card RC is generated"
+        ],
+        "validity": "Retains original RC validity date.",
+        "appointment_notes": "Physical presence or physical document submission at the RTO is required for identity verification.",
+        "faqs": [
+          {
+            "q": "What form is needed if the registered owner has passed away?",
+            "a": "For inheritance/succession, Form 31 is submitted along with death certificate, legal heir certificate, and legal heir consent affidavit."
+          },
+          {
+            "q": "Is NOC required from financier?",
+            "a": "Yes, if the vehicle has an active hypothecation loan, loan closure clearance or financier NOC is mandatory."
+          }
+        ],
+        "grievance_pointers": "Escalate unresolved ownership transfer applications at the RTO helpdesk or e-Abhijoga."
+      }
+    },
+    {
+      "service_id": "VEHICLE_CHANGE_OF_ADDRESS",
+      "service_name": "Change of Address (Vehicle RC)",
+      "state": "Odisha",
+      "applicant_type": "individual",
+      "vehicle_type": "any",
+      "source_type": "public_portal",
+      "source_url": "https://odishatransport.gov.in/content/Change-of-Address/1",
+      "source_date": "2026-08-08",
+      "content": {
+        "description": "Records updated residential address on the vehicle's Registration Certificate (RC).",
+        "eligibility": "Vehicle owner who relocated address within Odisha RTO jurisdictions.",
+        "documents_required": [
+          "Original Registration Certificate (RC)",
+          "Proof of new address (Aadhaar, Utility Bill, Rent Agreement)",
+          "Valid Insurance Certificate",
+          "Valid PUC Certificate",
+          "Chassis number last 5 digits for OTP validation"
+        ],
+        "process_steps": [
+          "Go to parivahan.gov.in -> Vehicle Related Services -> Select State: Odisha",
+          "Enter registration number and select 'Change of Address'",
+          "Enter last 5 digits of chassis number and verify via OTP",
+          "Enter new address details, upload address proof document, and submit",
+          "Make online fee payment and print fee receipt",
+          "Book appointment slot and visit RTO counter with original RC and documents",
+          "Once verified by RTO official, print/download updated RC online"
+        ],
+        "validity": "Same as original RC validity.",
+        "appointment_notes": "Physical verification of original documents is conducted at the RTO counter.",
+        "faqs": [
+          {
+            "q": "What if I am moving my vehicle permanently to another state?",
+            "a": "For inter-state relocation, you must apply for a No Objection Certificate (NOC - Form 28) first, followed by re-registration in the new state."
+          }
+        ],
+        "grievance_pointers": "Report processing issues to e-Abhijoga or state transport helpline."
+      }
+    },
+    {
+      "service_id": "DUPLICATE_RC",
+      "service_name": "Duplicate RC (Lost, Damaged, or Stolen RC)",
+      "state": "Odisha",
+      "applicant_type": "individual",
+      "vehicle_type": "any",
+      "source_type": "public_portal",
+      "source_url": "https://odishatransport.gov.in/content/Duplicate-RC/1",
+      "source_date": "2026-08-08",
+      "content": {
+        "description": "Re-issues duplicate Registration Certificate when original RC is lost, damaged, destroyed, or stolen.",
+        "eligibility": "Registered vehicle owner whose original RC is unavailable.",
+        "documents_required": [
+          "Form 26 (Application for Duplicate RC)",
+          "Police FIR copy / Police Intimation Report (mandatory for lost/stolen RC)",
+          "Valid Insurance Certificate & PUC",
+          "ID & Address proof of vehicle owner",
+          "Damaged RC copy (if applying due to physical damage)"
+        ],
+        "process_steps": [
+          "File Police FIR / e-FIR at local police station if RC is lost or stolen",
+          "Go to parivahan.gov.in -> Vehicle Related Services -> Odisha",
+          "Select 'Apply for Duplicate RC'",
+          "Enter chassis number last 5 digits and validate OTP",
+          "Fill Form 26 details and upload FIR / document copy",
+          "Pay duplicate RC fee online",
+          "Submit application and visit RTO for document scrutiny",
+          "After verification, duplicate RC smart card is printed"
+        ],
+        "validity": "Same as original RC validity.",
+        "appointment_notes": "Police FIR copy is strictly verified for lost or stolen RC cases.",
+        "faqs": [
+          {
+            "q": "Do I need a police FIR if my RC card is physically torn or washed in rain?",
+            "a": "No. For torn/damaged RC, surrender the damaged original RC with Form 26 without an FIR."
+          }
+        ],
+        "grievance_pointers": "Track application status on Vahan portal or contact RTO counter supervisor."
+      }
+    },
+    {
+      "service_id": "VEHICLE_NOC",
+      "service_name": "No Objection Certificate (NOC - Form 28)",
+      "state": "Odisha",
+      "applicant_type": "individual",
+      "vehicle_type": "any",
+      "source_type": "public_portal",
+      "source_url": "https://odishatransport.gov.in/content/Application-for-No-Objection-Certificate(vehicle-move-to-other-state)/1",
+      "source_date": "2026-08-08",
+      "content": {
+        "description": "Issues No Objection Certificate (NOC) required to re-register or transfer a vehicle to another RTO jurisdiction or state.",
+        "eligibility": "Registered owner moving vehicle permanently outside current RTO jurisdiction.",
+        "documents_required": [
+          "Form 28 (Application for NOC - 3 copies)",
+          "Original Registration Certificate (RC)",
+          "Valid Insurance & PUC certificates",
+          "Financier NOC (if vehicle is under loan/hypothecation)",
+          "Police Clearance Certificate / Crime Branch report",
+          "Up-to-date Motor Vehicle tax payment proof"
+        ],
+        "process_steps": [
+          "Go to parivahan.gov.in -> Vehicle Related Services -> Odisha",
+          "Select 'Application for No Objection Certificate'",
+          "Enter vehicle registration number and chassis details",
+          "Enter destination state and new registering RTO authority",
+          "Pay NOC fee online",
+          "Print Form 28 and visit RTO along with Police Clearance Report and original RC",
+          "RTO verifies tax dues, challans, and crime records",
+          "NOC is generated and endorsed on Vahan system"
+        ],
+        "validity": "Valid for specific period or until re-registered at target RTO.",
+        "appointment_notes": "Ensure all traffic e-challans and road taxes are cleared prior to NOC application.",
+        "faqs": [
+          {
+            "q": "Can I get NOC if I have pending e-challans on my vehicle?",
+            "a": "No. All pending traffic fines and road tax dues must be paid in full before Form 28 NOC can be issued."
+          }
+        ],
+        "grievance_pointers": "Escalate NOC delays through e-Abhijoga."
+      }
+    },
+    {
+      "service_id": "FITNESS_RENEWAL",
+      "service_name": "Fitness Certificate Renewal (Commercial/Transport Vehicles)",
+      "state": "Odisha",
+      "applicant_type": "individual_or_commercial",
+      "vehicle_type": "commercial_or_transport",
+      "source_type": "public_portal",
+      "source_url": "https://odishatransport.gov.in/content/Apply-for-Fitness-Renewal/1",
+      "source_date": "2026-08-08",
+      "content": {
+        "description": "Renews official Fitness Certificate ensuring transport and commercial vehicles meet roadworthiness and safety standards.",
+        "eligibility": "Owner of transport / commercial vehicle due for periodic fitness inspection.",
+        "documents_required": [
+          "Original Registration Certificate (RC)",
+          "Existing Fitness Certificate",
+          "Valid Vehicle Insurance",
+          "Valid PUC Certificate",
+          "Up-to-date Motor Vehicle Tax payment receipt",
+          "Speed Governor / SLD certificate & Reflective Tape certificate (where applicable)"
+        ],
+        "process_steps": [
+          "Visit parivahan.gov.in -> Vehicle Related Services -> Select State: Odisha",
+          "Select 'Application for Fitness Renewal'",
+          "Enter vehicle registration number and chassis number (last 5 digits)",
+          "Verify via mobile OTP and complete application form",
+          "Pay fitness inspection fee online and generate payment receipt",
+          "Book slot for physical vehicle inspection",
+          "Bring vehicle to designated RTO testing track / Inspection & Certification (I&C) center on booked slot date",
+          "Inspecting Officer / Inspector of Motor Vehicles (IMV) conducts physical vehicle inspection",
+          "Upon passing inspection, Fitness Certificate renewal is approved and issued"
+        ],
+        "validity": "New commercial vehicles: 2 years; Vehicles older than 8 years: 1 year annual renewal.",
+        "appointment_notes": "Vehicle must be physically present at testing track in fully maintained, compliant condition.",
+        "faqs": [
+          {
+            "q": "What happens if my vehicle fails the physical fitness inspection?",
+            "a": "You must rectify listed defects, pay a re-inspection fee, and re-apply for fitness inspection within the permitted window."
+          }
+        ],
+        "grievance_pointers": "Contact RTO IMV section or escalate via Odisha Transport e-Abhijoga portal."
+      }
+    }
+  ]
+}
